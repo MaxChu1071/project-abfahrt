@@ -5,19 +5,15 @@ import anthropic
 import json
 import logging
 
+load_dotenv()
+client = anthropic.Anthropic()
+debug_mode = os.environ.get("ENABLE_DEBUG", "").lower() == "true"
 
+logging.basicConfig(format="%(message)s")
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG if debug_mode else logging.INFO)
 
-
-def extract_filters(question):
-    load_dotenv()
-    client = anthropic.Anthropic()
-    debug_mode = os.environ.get("ENABLE_DEBUG", "").lower() == "true"
-
-    logging.basicConfig(format="%(message)s")
-    logger = logging.getLogger(__name__)
-    logger.setLevel(logging.DEBUG if debug_mode else logging.INFO)
-
-    tools = [
+tools = [
         {
             "name": "get_province",
             "description": "Finds and ranks Austrian ski areas. Use it when the user wants ski area suggestions. Only Austrian provinces allowed. If the prompt contains a specific mountain (valley), or a skiing area find the province its located in. If the prompt requests a certain number of ski areas, add this to max_results. Do not call this for places outside austria",
@@ -39,6 +35,10 @@ def extract_filters(question):
             },
         },
     ]
+
+
+def extract_filters(question):
+
 
 
 
